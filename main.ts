@@ -8,6 +8,12 @@ import { join } from "node:path";
 const line =
   "Makan dulu, HP-nya taruh! Nanti nasinya dingin, ayamnya habis, terus kamu bilang ibu nggak masak.";
 
+// The gate only accepts 1–200 characters, so fail loudly instead of
+// shipping an invalid entry if the line is ever edited past the limit.
+if (line.length < 1 || line.length > 200) {
+  throw new Error(`entry line must be 1-200 characters, got ${line.length}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line, "utf8");
